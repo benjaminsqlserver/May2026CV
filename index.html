@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benjamin Fadina — .NET Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --card: #1a1e28;
+    --accent: #4fc3a1;
+    --accent2: #a78bfa;
+    --gold: #f0c060;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --border: rgba(255,255,255,0.07);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 72px 0 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .hero-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .contact-item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .stat {
+    padding: 24px 40px 24px 0;
+    flex-shrink: 0;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── Body columns ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0 48px;
+    padding-top: 56px;
+  }
+
+  /* ── Section headers ── */
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  section { margin-bottom: 52px; }
+
+  /* ── Summary ── */
+  .summary-text {
+    font-size: 15px;
+    color: #b0b8cc;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .summary-text strong { color: var(--text); font-weight: 500; }
+
+  /* ── Experience ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .exp-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 107px;
+    top: 32px;
+    bottom: -36px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .exp-meta {
+    padding-top: 3px;
+  }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .exp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    margin: 10px 0 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .exp-body {}
+
+  .exp-role {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .exp-bullets li {
+    font-size: 13px;
+    color: #8a93aa;
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  /* ── Projects ── */
+  .project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(79, 195, 161, 0.3);
+    transform: translateX(4px);
+  }
+
+  .project-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: #7a8099;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .project-link:hover { opacity: 1; }
+
+  /* ── Sidebar ── */
+  .sidebar { border-left: 1px solid var(--border); padding-left: 40px; }
+
+  /* ── Skills ── */
+  .skills-group { margin-bottom: 28px; }
+
+  .skills-title {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(79, 195, 161, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(79, 195, 161, 0.2);
+    white-space: nowrap;
+  }
+
+  .tag.purple {
+    background: rgba(167, 139, 250, 0.08);
+    color: var(--accent2);
+    border-color: rgba(167, 139, 250, 0.2);
+  }
+
+  .tag.gold {
+    background: rgba(240, 192, 96, 0.08);
+    color: var(--gold);
+    border-color: rgba(240, 192, 96, 0.2);
+  }
+
+  /* ── Education ── */
+  .edu-item { margin-bottom: 16px; }
+
+  .edu-degree {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .edu-school {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+
+  .edu-year {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  /* ── Certs ── */
+  .cert-item {
+    font-size: 12px;
+    color: #7a8099;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.45;
+  }
+
+  .cert-item:last-child { border-bottom: none; }
+
+  .cert-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    background: rgba(240, 192, 96, 0.1);
+    border: 1px solid rgba(240, 192, 96, 0.2);
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-bottom: 3px;
+  }
+
+  /* ── Community ── */
+  .community-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #8a93aa;
+    line-height: 1.5;
+  }
+
+  .community-bullet {
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, .stats-bar, .body-grid {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .stats-bar { animation-delay: 0.1s; }
+  .body-grid { animation-delay: 0.2s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-contact { align-items: flex-start; }
+    .body-grid { grid-template-columns: 1fr; }
+    .sidebar { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 40px; }
+    .exp-item { grid-template-columns: 80px 1fr; gap: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div>
+      <div class="hero-eyebrow">Senior .NET Developer &amp; Full-Stack Engineer</div>
+      <h1>Benjamin<br>Fadina</h1>
+      <p class="hero-sub">15+ years crafting production-grade .NET applications — from microservices to Blazor frontends. Microsoft Certified. 135+ open-source repos. Radzen Technical Evangelist.</p>
+    </div>
+    <div class="hero-contact">
+      <a class="contact-item" href="mailto:benjaminsqlserver@gmail.com">
+        <span class="contact-dot"></span>benjaminsqlserver@gmail.com
+      </a>
+      <a class="contact-item" href="tel:+2347051870773">
+        <span class="contact-dot"></span>+234 705 187 0773
+      </a>
+      <a class="contact-item" href="https://github.com/benjaminsqlserver" target="_blank">
+        <span class="contact-dot"></span>github.com/benjaminsqlserver
+      </a>
+      <a class="contact-item" href="https://youtube.com/@benjaminfadina3338" target="_blank">
+        <span class="contact-dot"></span>@benjaminfadina3338
+      </a>
+      <span class="contact-item">
+        <span class="contact-dot"></span>Ejigbo, Lagos, Nigeria
+      </span>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">135+</div><div class="stat-label">GitHub Repos</div></div>
+    <div class="stat"><div class="stat-num">5×</div><div class="stat-label">Microsoft Certs</div></div>
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Employers &amp; Clients</div></div>
+  </div>
+
+  <!-- Body -->
+  <div class="body-grid">
+
+    <!-- Main column -->
+    <main>
+
+      <!-- Summary -->
+      <section>
+        <div class="section-label">Profile</div>
+        <p class="summary-text">
+          Hands-on <strong>.NET developer and full-stack engineer</strong> with deep expertise in <strong>C#, ASP.NET Core, Blazor, Web API, Entity Framework</strong> and <strong>SQL Server</strong>. Strong command of OOP, SOLID principles, Clean Architecture, and REST API design across the full SDLC. Comfortable across the stack with HTML, CSS, JavaScript, and Angular front-ends. Maintains a prolific open-source presence and produces technical tutorials on YouTube covering .NET Web APIs, microservices, multi-tenancy, and Radzen Blazor. Known for clean, well-documented code and pragmatic mentoring.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <div class="section-label">Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2023<br>Present</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Senior .NET / Blazor Developer</div>
+            <div class="exp-company">Muyik Software And Music Company</div>
+            <ul class="exp-bullets">
+              <li>Design and ship production ASP.NET Core &amp; Blazor apps on SQL Server, owning features from requirements to deployment.</li>
+              <li>Build RESTful Web APIs and OData endpoints; integrate Swagger for contract-first API documentation.</li>
+              <li>Establish coding standards, lead peer code reviews, mentor junior developers on EF Core and Git workflows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2020<br>Present</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Freelance .NET Developer</div>
+            <div class="exp-company">Upwork (Remote)</div>
+            <ul class="exp-bullets">
+              <li>Deliver full-stack .NET solutions for international clients in hospitality, logistics, and education.</li>
+              <li>Built a multilingual (Arabic &amp; English) hotel booking platform live at doorlyhotel.com — covering auth, booking flow, and admin dashboard.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">Apr 2022<br>Dec 2022</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Software Engineer (.NET)</div>
+            <div class="exp-company">Verraki</div>
+            <ul class="exp-bullets">
+              <li>Designed .NET microservice backends for enterprise clients using C# and ASP.NET Core Web API.</li>
+              <li>Integrated CI/CD pipelines with Git; participated in Agile ceremonies and pull-request reviews.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">Mar 2021<br>Mar 2022</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Software Engineer — Sole .NET Developer</div>
+            <div class="exp-company">Curalogix LLC</div>
+            <ul class="exp-bullets">
+              <li>Sole developer of SavePx — a medical insurance management platform in Blazor WebAssembly, ASP.NET Core Web API, and SQL Server.</li>
+              <li>Owned full SDLC: DB design, EF migrations, REST API, UI, testing, and production deployment to IIS.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">Dec 2019<br>Feb 2021</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Software Engineer</div>
+            <div class="exp-company">Red Star (FedEx) Plc</div>
+            <ul class="exp-bullets">
+              <li>Built MailRoom App in ASP.NET MVC to register proof of delivery nationwide.</li>
+              <li>Delivered HR Data Update, SMS Sender, Active Directory Self-Service, and Inventory apps in C#, Blazor, and SQL Server.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">Aug 2018<br>Dec 2019</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Technical Support Engineer</div>
+            <div class="exp-company">CreditRegistry – CR Services Credit Bureau</div>
+            <ul class="exp-bullets">
+              <li>Supported financial institutions; authored ad-hoc T-SQL scripts and prepared monthly compliance reports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">2009<br>2015</div>
+            <div class="exp-dot"></div>
+          </div>
+          <div class="exp-body">
+            <div class="exp-role">Developer &amp; Instructor (Earlier Roles)</div>
+            <div class="exp-company">Vatebra Ltd · Concept Nova Limited · APTECH Maryland · HICAD Systems</div>
+            <ul class="exp-bullets">
+              <li>Built ASP.NET portals for Kwara State University and College of Veterinary Surgeons of Nigeria.</li>
+              <li>Key contributor to Fleetrak Fuel Management; taught C#, VB.NET, SQL Server to UBA, GTBank, Dangote Group.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Projects -->
+      <section>
+        <div class="section-label">Open Source Highlights</div>
+        <div class="project-grid">
+
+          <div class="project-card">
+            <div class="project-name">Nigerian Primary School Management System</div>
+            <div class="project-desc">Full-stack Blazor Auto (PWA) + ASP.NET Core Identity + EF Core + SQL Server on Clean Architecture. Role-based auth for 10 user types.</div>
+            <a class="project-link" href="https://github.com/benjaminsqlserver/nigerianprimaryschool-ms" target="_blank">github.com/benjaminsqlserver/nigerianprimaryschool-ms ↗</a>
+          </div>
+
+          <div class="project-card">
+            <div class="project-name">LogiCore — Logistics Management System</div>
+            <div class="project-desc">Production-ready logistics app in Blazor, Radzen Components, .NET and SQL Server. Companion YouTube tutorial series.</div>
+            <a class="project-link" href="https://github.com/benjaminsqlserver/LogiCore" target="_blank">github.com/benjaminsqlserver/LogiCore ↗</a>
+          </div>
+
+          <div class="project-card">
+            <div class="project-name">Multi-Tenant Blazor — Database-Per-Tenant</div>
+            <div class="project-desc">Widely-referenced reference implementation of multi-tenancy in server-side Blazor using the database-per-tenant pattern.</div>
+            <a class="project-link" href="https://github.com/benjaminsqlserver/BlazorDatabasePerTenantStrategy" target="_blank">github.com/benjaminsqlserver/BlazorDatabasePerTenantStrategy ↗</a>
+          </div>
+
+          <div class="project-card">
+            <div class="project-name">Expense Management with Microservices</div>
+            <div class="project-desc">.NET microservices architecture with independent services, API gateway, and message-based integration via MassTransit + RabbitMQ.</div>
+            <a class="project-link" href="https://github.com/benjaminsqlserver/ExpenseManagementUsingMicroservices" target="_blank">github.com/benjaminsqlserver/ExpenseManagementUsingMicroservices ↗</a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Skills -->
+      <section>
+        <div class="section-label">Skills</div>
+
+        <div class="skills-group">
+          <div class="skills-title">Languages &amp; Frameworks</div>
+          <div class="skill-tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET 6/7/8</span>
+            <span class="tag">ASP.NET Core</span>
+            <span class="tag">Blazor</span>
+            <span class="tag">Web API</span>
+            <span class="tag">Angular</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Razor Pages</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-title">Data &amp; ORM</div>
+          <div class="skill-tags">
+            <span class="tag purple">SQL Server</span>
+            <span class="tag purple">EF Core</span>
+            <span class="tag purple">Dapper</span>
+            <span class="tag purple">T-SQL</span>
+            <span class="tag purple">MongoDB</span>
+            <span class="tag purple">LINQ</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-title">Architecture &amp; APIs</div>
+          <div class="skill-tags">
+            <span class="tag gold">REST APIs</span>
+            <span class="tag gold">OData</span>
+            <span class="tag gold">Microservices</span>
+            <span class="tag gold">Clean Arch</span>
+            <span class="tag gold">RabbitMQ</span>
+            <span class="tag gold">Swagger</span>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <div class="skills-title">Tooling &amp; DevOps</div>
+          <div class="skill-tags">
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Azure DevOps</span>
+            <span class="tag">IIS</span>
+            <span class="tag">Azure AD</span>
+            <span class="tag">Postman</span>
+            <span class="tag">VS 2022</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <div class="section-label">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">B.Tech., Computer Science</div>
+          <div class="edu-school">Abubakar Tafawa Balewa University, Bauchi</div>
+          <div class="edu-year">2000 – 2006</div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section>
+        <div class="section-label">Certifications</div>
+
+        <div class="cert-item">
+          <div class="cert-badge">MCPD</div><br>
+          Microsoft Certified Professional Developer — ASP.NET 3.5
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">MCTS</div><br>
+          SQL Server 2008 Database Development
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">MCTS</div><br>
+          SQL Server 2008 Implementation &amp; Maintenance
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">MCTS</div><br>
+          ASP.NET 3.5 and ASP.NET 2.0
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">SoloLearn</div><br>
+          C# Intermediate, SQL, Python Core, Python for Finance, Ruby
+        </div>
+      </section>
+
+      <!-- Community -->
+      <section>
+        <div class="section-label">Community</div>
+        <div class="community-item">
+          <span class="community-bullet">◆</span>
+          YouTube creator — tutorial series on ASP.NET Core, EF Core, Blazor, Radzen, microservices.
+        </div>
+        <div class="community-item">
+          <span class="community-bullet">◆</span>
+          135+ public GitHub repos accompanying tutorials and real-world patterns.
+        </div>
+        <div class="community-item">
+          <span class="community-bullet">◆</span>
+          Recognised Radzen Technical Evangelist; active Radzen community contributor.
+        </div>
+        <div class="community-item">
+          <span class="community-bullet">◆</span>
+          One-on-one mentoring for .NET / Blazor developers worldwide.
+        </div>
+      </section>
+
+      <!-- References -->
+      <section>
+        <div class="section-label">References</div>
+        <div class="cert-item">
+          <strong style="color: var(--text); font-size: 12px;">Atanas Korchev</strong><br>
+          Co-Founder, Radzen (Bulgaria)<br>
+          atanas@radzen.com
+        </div>
+        <div class="cert-item">
+          <strong style="color: var(--text); font-size: 12px;">Mrs. Toyin Akinola</strong><br>
+          42 Ademola Oduse, Ejigbo, Lagos<br>
+          +234 813 499 4068
+        </div>
+      </section>
+
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span>Benjamin Olumuyiwa Fadina</span>
+    <span>benjaminsqlserver@gmail.com · github.com/benjaminsqlserver</span>
+  </footer>
+
+</div>
+</body>
+</html>
